@@ -115,6 +115,28 @@ $ python todo.py complete 1
 
 Tasks are stored in `~/.todo_data.json` in your home directory. The file is created automatically when you add your first task.
 
+## Running the Tests
+
+The tests use [pytest](https://docs.pytest.org/). The app itself still has no dependencies; pytest is only needed to run the tests.
+
+```bash
+# Install pytest (once)
+python -m pip install -r requirements-dev.txt
+
+# Run all tests
+python -m pytest
+
+# Show each test name as it runs
+python -m pytest -v
+
+# Run only the tests whose name contains a word, e.g. "delete"
+python -m pytest -k delete
+```
+
+The tests live in `test_todo.py`. Each test uses its own temporary data file, so running them never reads or changes your real `~/.todo_data.json`.
+
+One test is marked `xfail` (expected to fail): it documents a known bug where a task added after a delete can reuse an existing ID. Once that bug is fixed, remove the `xfail` marker.
+
 ## Implementation Details
 
 ### Feature: Priority Management
